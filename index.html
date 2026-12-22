@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<!-- GENERATED: edit content.toml and site.template.html, then run `python build.py`. Do not edit index.html directly. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evan Scheuermann | Data Engineering &amp; Applied AI</title>
+  <meta name="description" content="Evan Scheuermann, mathematics student at St. John Fisher University graduating May 2027. Data pipelines on Databricks, LLM agents, and backend work in Python and SQL." />
+  <link rel="canonical" href="https://evan-scheuermann.github.io/" />
+  <meta property="og:title" content="Evan Scheuermann | Data Engineering &amp; Applied AI" />
+  <meta property="og:description" content="Mathematics student graduating May 2027. Data pipelines on Databricks, LLM agents, and backend work in Python and SQL." />
+  <meta property="og:image" content="https://evan-scheuermann.github.io/headshot.jpg" />
+  <meta property="og:url" content="https://evan-scheuermann.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#1e2029" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600..700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Evan Scheuermann",
+    "url": "https://evan-scheuermann.github.io/",
+    "image": "https://evan-scheuermann.github.io/headshot.jpg",
+    "jobTitle": "Mathematics student",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "St. John Fisher University" },
+    "knowsAbout": ["Data engineering", "ETL data pipelines", "Databricks", "Apache Spark", "PySpark", "Python", "SQL", "R", "LLM agents", "LangGraph", "Retrieval-augmented generation", "Machine learning", "Statistics"],
+    "address": { "@type": "PostalAddress", "addressLocality": "Rochester", "addressRegion": "NY" },
+    "sameAs": ["https://github.com/evan-scheuermann", "https://www.linkedin.com/in/evan-scheuermann"]
+  }
+  </script>
+  <!-- Theme: no saved choice = follow the system. Runs before paint so there's no flash. -->
+  <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #1e2029;
+      --border:    #383b4f;
+      --gold:      #c4a96a;
+      --gold-dim:  #7a6535;
+      --cream:     #e8e4da;
+      --muted:     #9296b0;
+      --text:      #cdd0e0;
+      --serif:     'Source Serif 4', Georgia, serif;
+      --sans:      'DM Sans', sans-serif;
+      --gutter:    3rem;
+      /* left/right padding that lines full-width bars up with the 960px content column */
+      --edge:      max(var(--gutter), (100% - 960px) / 2 + var(--gutter));
+      color-scheme: dark;
+    }
+
+    /* Light palette: used when the visitor picks Light, or picks System (the default) on a light OS.
+       The two blocks must stay identical. */
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --bg:        #f7f5f0;
+        --border:    #dcd6c8;
+        --gold:      #7d6128;
+        --gold-dim:  #b39a62;
+        --cream:     #1c1f2b;
+        --muted:     #5d6178;
+        --text:      #33364a;
+        color-scheme: light;
+      }
+    }
+    :root[data-theme="light"] {
+      --bg:        #f7f5f0;
+      --border:    #dcd6c8;
+      --gold:      #7d6128;
+      --gold-dim:  #b39a62;
+      --cream:     #1c1f2b;
+      --muted:     #5d6178;
+      --text:      #33364a;
+      color-scheme: light;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    ::selection { background: var(--gold); color: var(--bg); }
+    h1, h2, h3 { text-wrap: balance; }
+    p, li, dd { text-wrap: pretty; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-weight: 400;
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    :is(a, button):focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+    /* Lucide icons, drawn from the sprite at the top of <body> */
+    .icon {
+      width: 1em;
+      height: 1em;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: var(--gutter);
+      z-index: 200;
+      padding: 0.6rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--bg);
+      background: var(--gold);
+      text-decoration: none;
+    }
+
+    .skip-link:focus { top: 0.75rem; }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem var(--edge);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .nav-name {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--cream);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      color: var(--muted);
+      text-decoration: none;
+      text-underline-offset: 0.45em;
+      text-decoration-thickness: 1px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* section currently in view (set by the script at the end of the page) */
+    .nav-links a[aria-current="true"] {
+      color: var(--cream);
+      text-decoration-line: underline;
+      text-decoration-color: var(--gold);
+    }
+
+    .nav-links .nav-resume { color: var(--cream); font-weight: 500; }
+    .nav-links .nav-resume:hover { color: var(--gold); }
+
+    /* 44px hit area; negative margins keep the nav height and line the icon up with the edge */
+    .theme-toggle {
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      margin: -0.75rem -0.8rem -0.75rem 0;
+      font-size: 1.1rem;
+      color: var(--muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .theme-toggle:hover { color: var(--gold); }
+    .theme-toggle .icon { display: none; }
+    .theme-toggle[data-mode="system"] .i-system,
+    .theme-toggle[data-mode="light"] .i-light,
+    .theme-toggle[data-mode="dark"] .i-dark { display: block; }
+
+    /* HERO */
+    .hero {
+      padding: 10rem var(--gutter) 6rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4rem;
+      align-items: center;
+    }
+
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.25rem, 6vw, 4rem);
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-role {
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.8;
+      margin-bottom: 2.25rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .hero .actions { margin-bottom: 2rem; }
+
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.65rem 1.3rem;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      color: var(--bg);
+      background: var(--gold);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--cream); }
+
+    .btn-secondary {
+      color: var(--text);
+      border: 1px solid var(--border);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .btn-secondary:hover { color: var(--gold); border-color: var(--gold-dim); }
+
+    .hero-meta {
+      display: flex;
+      gap: 0.75rem 1.75rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .hero-meta a:hover { color: var(--gold); }
+
+    .hero-photo img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: block;
+    }
+
+    /* SECTIONS */
+    section {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 5rem var(--gutter);
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 2rem;
+      line-height: 1.2;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0 var(--edge);
+    }
+
+    /* ABOUT */
+    .about-text { max-width: 640px; margin-bottom: 3.5rem; }
+    .about-text p { font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.1rem; }
+    .about-text p:last-child { margin-bottom: 0; }
+
+    .about-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .side-heading {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .side-heading.project-group { margin-top: 2.5rem; }
+
+    .side-list { list-style: none; border-bottom: 1px solid var(--border); }
+    .side-list li { padding: 0.8rem 0; border-top: 1px solid var(--border); }
+    .side-list strong { display: block; font-weight: 500; color: var(--cream); }
+    .side-list span { display: block; font-size: 0.875rem; color: var(--muted); }
+
+    /* EXPERIENCE */
+    .job { padding: 2rem 0; border-top: 1px solid var(--border); }
+
+    .job-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.25rem 1rem;
+    }
+
+    .job-title {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    .job-date { font-size: 0.875rem; color: var(--muted); white-space: nowrap; }
+    .job-org { font-size: 0.925rem; color: var(--muted); }
+
+    .job ul { margin-top: 0.9rem; padding-left: 1.1rem; max-width: 640px; }
+    .job li { margin-bottom: 0.4rem; }
+    .job li::marker { color: var(--gold-dim); }
+    .job li a { color: inherit; text-decoration-color: var(--gold); text-underline-offset: 2px; }
+
+    /* PROJECTS */
+    .project-card {
+      position: relative;
+      isolation: isolate;
+      border-top: 1px solid var(--border);
+      padding: 2.25rem 0;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: start;
+      text-decoration: none;
+    }
+
+    .project-card:last-child { border-bottom: 1px solid var(--border); }
+
+    /* linked cards: a faint surface bleeds past the text column on hover, borders stay aligned */
+    .project-card.linked::before {
+      content: '';
+      position: absolute;
+      inset: 0 -1.25rem;
+      z-index: -1;
+      background: color-mix(in srgb, var(--gold) 6%, transparent);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .project-card.linked:hover::before,
+    .project-card.linked:has(:focus-visible)::before { opacity: 1; }
+    .project-card.linked:hover .project-title { color: var(--gold); }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      font-size: 0.825rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .tag:not(:last-child)::after { content: '·'; margin: 0 0.5rem; }
+    .tag.highlight { color: var(--gold); }
+
+    .project-title {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 0.6rem;
+      line-height: 1.3;
+      transition: color 0.2s;
+    }
+
+    .project-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 600px;
+    }
+
+    /* key results as a stat row: big serif value over a small label */
+    .project-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2.5rem;
+      margin-top: 1.4rem;
+      list-style: none;
+    }
+
+    .project-metrics li {
+      display: flex;
+      flex-direction: column;
+      max-width: 13rem;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    .project-metrics strong {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--cream);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 0.2rem;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding-top: 0.15rem;
+      font-size: 0.825rem;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+
+    .project-side { display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; }
+    /* the main link stretches over the whole card; extra links sit above it */
+    .project-card.linked .project-link::after { content: ''; position: absolute; inset: 0; }
+    .project-extra { position: relative; z-index: 1; font-size: 0.825rem; color: var(--muted); }
+    .project-extra:hover { color: var(--gold); }
+
+    .project-link .icon { transition: transform 0.2s; }
+    .project-card:hover .project-link { color: var(--gold); }
+    .project-card:hover .project-link .icon { transform: translate(2px, -2px); }
+
+    /* SKILLS */
+    .skills {
+      display: grid;
+      grid-template-columns: 12rem 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skills dt, .skills dd { padding: 0.9rem 0; border-top: 1px solid var(--border); }
+    .skills dt { font-weight: 500; color: var(--cream); }
+
+    /* CONTACT */
+    .contact-text {
+      max-width: 560px;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 2.5rem var(--gutter);
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-name { font-family: var(--serif); font-size: 0.95rem; color: var(--muted); }
+
+    .footer-links { display: flex; gap: 1.5rem; list-style: none; }
+
+    .footer-links a {
+      font-size: 0.875rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      :root { --gutter: 1.5rem; }
+      nav { padding-top: 1rem; padding-bottom: 1rem; }
+      .nav-links { gap: 1rem; }
+      .nav-right { gap: 1rem; }
+      .nav-name { font-size: 0.95rem; }
+      /* narrow screens: Projects + Résumé only; contact links remain in hero, contact block + footer */
+      .nav-links li:not(.nav-keep):not(:last-child) { display: none; }
+    }
+
+    @media (max-width: 720px) {
+      .hero { padding-top: 7rem; padding-bottom: 4rem; }
+      section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+      .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-photo { order: -1; }
+      .hero-photo img { width: 112px; height: 112px; }
+      .about-cols { grid-template-columns: 1fr; gap: 2.5rem; }
+      .skills { grid-template-columns: 1fr; }
+      .skills dt { padding-bottom: 0.2rem; }
+      .skills dd { border-top: none; padding-top: 0; }
+      .project-card { grid-template-columns: 1fr; gap: 1rem; }
+      .project-side { order: -1; align-items: flex-start; }
+      .project-card.linked::before { inset: 0 -0.75rem; }
+      footer { flex-direction: column; gap: 1.25rem; text-align: center; }
+    }
+
+    /* very small phones: hero already has a View projects button */
+    @media (max-width: 360px) {
+      .nav-links .nav-keep { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ICONS (Lucide, ISC license) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+  </svg>
+
+  <a href="#content" class="skip-link">Skip to content</a>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-name">Evan Scheuermann</a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li class="nav-keep"><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="resume/resume.pdf" target="_blank" class="nav-resume">Résumé</a></li>
+      </ul>
+      <button type="button" class="theme-toggle" data-mode="system" aria-label="Theme: System. Switch to Light" title="Theme: System. Switch to Light">
+        <svg class="icon i-system" aria-hidden="true"><use href="#i-monitor" /></svg>
+        <svg class="icon i-light" aria-hidden="true"><use href="#i-sun" /></svg>
+        <svg class="icon i-dark" aria-hidden="true"><use href="#i-moon" /></svg>
+      </button>
+    </div>
+  </nav>
+
+  <main id="content">
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1>Evan Scheuermann</h1>
+        <p class="hero-role">Mathematics · Data Engineering · Applied AI</p>
+        <p class="hero-desc">Mathematics student at St. John Fisher University, graduating May 2027. In summer 2026 I built data pipelines and LLM agents as a Data &amp; AI Co-op at Rich Products Corporation. I'm looking for data engineering, backend, and applied AI roles, and I'm especially drawn to work that applies mathematics to medicine.</p>
+        <div class="actions">
+          <a href="#projects" class="btn-primary">View projects</a>
+          <a href="resume/resume.pdf" target="_blank" class="btn-secondary">View résumé</a>
+        </div>
+        <div class="hero-meta">
+          <a href="https://www.linkedin.com/in/evan-scheuermann" target="_blank" rel="me"><svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg>LinkedIn</a>
+          <a href="mailto:evanscheuermann@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>evanscheuermann@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="hero-photo">
+        <img src="headshot.jpg" alt="Evan Scheuermann" width="200" height="200" />
+      </div>
+    </div>
+  </header>
+
+  <div class="divider"></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2 class="section-title">About</h2>
+    <div class="about-text">
+      <p>I'm a math major with an economics minor at St. John Fisher University. My coursework leans applied, covering machine learning, econometrics, dynamical systems, and statistical modeling, and I work mostly in Python, with SQL and R as well.</p>
+      <p>I especially want to use mathematics in medical research. My senior capstone, on texture features for cancer imaging, is my first step in that direction.</p>
+      <p>On the side, I look after websites for two Rochester businesses and build my own tools: hearth, a monitoring hub for my local AI apps, and clide, a coding agent for local models that I'm writing from scratch in Python. I've also just started learning C++, with the goal of rebuilding my guitar effects engine in it. This year I'm president of the St. John Fisher Math Club, relaunching it after it had gone inactive.</p>
+    </div>
+    <div class="about-cols">
+      <div>
+        <h3 class="side-heading">Education</h3>
+        <ul class="side-list">
+          <li>
+            <strong>St. John Fisher University</strong>
+            <span>B.S. Mathematics, Minor in Economics</span>
+            <span>GPA 4.0 · Expected May 2027</span>
+          </li>
+          <li>
+            <strong>Monroe Community College</strong>
+            <span>A.S. Business Administration &amp; Management</span>
+            <span>GPA 4.0 · Graduated with Distinction · Dec 2024</span>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="side-heading">Honors &amp; leadership</h3>
+        <ul class="side-list">
+          <li>
+            <strong>President, Mathematics Club</strong>
+            <span>St. John Fisher University · 2026–2027</span>
+          </li>
+          <li>
+            <strong>Phi Theta Kappa Honor Society</strong>
+            <span>Monroe Community College</span>
+          </li>
+          <li>
+            <strong>AP Scholar with Distinction</strong>
+            <span>College Board</span>
+          </li>
+          <li>
+            <strong>Employee of the Year</strong>
+            <span>Hilton Garden Inn · 2023 · two-time Employee of the Month</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <h2 class="section-title">Experience</h2>
+
+    <div class="job">
+      <div class="job-head">
+        <h3 class="job-title">Data &amp; AI Co-op</h3>
+        <span class="job-date">May – Aug 2026</span>
+      </div>
+      <p class="job-org">Rich Products Corporation · Buffalo, NY (remote)</p>
+      <ul>
+        <li>Built the data ingestion for a production AI agent that automates part of accounting's deduction workflow. In three weeks I built three scheduled Databricks data pipelines in PySpark and SQL, a weekly full load and two daily incremental loads, that collect, validate, and load data into bronze and silver Delta tables.</li>
+        <li>Fit the jobs to the team's medallion pipeline and security standards, and worked inside the team's sprint process with Azure DevOps and daily stand-ups.</li>
+        <li>Researched fuzzy-matching improvements for entity resolution in a production master data management system, and gave the lead data engineer specific recommendations.</li>
+        <li>Independently designed and built a prototype conversational agent in LangGraph on Azure Databricks for customer product inquiries, with per-message routing, vector search for context, and SQL-based tools that query product data. I also wrote SQL to explore company data and curate tables for agents.</li>
+        <li>Co-built a seven-agent LangGraph prototype to automate the IT project lifecycle with human-in-the-loop checkpoints, and presented it to IT leadership.</li>
+        <li>Selected by my manager as the point person for a group of three Data &amp; AI co-ops, and demoed my solo work to senior IT leadership.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <h3 class="job-title">Freelance Developer</h3>
+        <span class="job-date">Jun 2026 – Present</span>
+      </div>
+      <p class="job-org">Self-employed, part-time · Rochester, NY</p>
+      <ul>
+        <li>Built a serverless content API on Cloudflare Workers, with drafts in KV, images in R2, JWT-verified access, and input validation. It publishes through the GitHub API and a CI/CD pipeline, so two small-business clients can update their own sites without me.</li>
+        <li>Built and maintain both sites, <a href="https://roctheoccasion.com" target="_blank">The Occasion Co.</a> (live) and The Royal Bromleys (launching soon), including a booking endpoint with server-side validation, bot protection, and email delivery.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <h3 class="job-title">Mathematics Tutor</h3>
+        <span class="job-date">Dec 2022 – Present</span>
+      </div>
+      <p class="job-org">St. John Fisher University &amp; Freelance · Rochester, NY</p>
+      <ul>
+        <li>Tutor undergraduates in calculus, statistics, and linear algebra (freelance from 2022; Fisher team from January 2026).</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <h3 class="job-title">Commissary Manager</h3>
+        <span class="job-date">Nov 2024 – Jul 2025</span>
+      </div>
+      <p class="job-org">Cousin’s Maine Lobster · Rochester, NY</p>
+      <ul>
+        <li>Managed commissary staff and owned purchasing, inventory, and production for two food trucks.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <h3 class="job-title">Lead Cook</h3>
+        <span class="job-date">May 2022 – Nov 2024</span>
+      </div>
+      <p class="job-org">Hilton Garden Inn · Pittsford, NY</p>
+      <ul>
+        <li>Led kitchen and front-of-house staff for meals and banquets up to 100 guests; promoted from Line Cook in Feb 2024.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2 class="section-title">Research &amp; Projects</h2>
+
+    <h3 class="side-heading">Personal projects</h3>
+    <div class="projects-list">
+
+      <div class="project-card linked">
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag highlight">AI Engineering</span><span class="tag">Python, TypeScript, Tauri</span>
+          </div>
+          <h3 class="project-title">Hearth &amp; Local AI Tooling</h3>
+          <p class="project-desc">A suite of command-line tools and a local AI hub that I build for my own work. hearth, the centerpiece, monitors my local-model apps: which are running, which models are loaded, how long each call takes, token counts, and memory use. A written threat model documents what could go wrong and what stops it, backed by tests.</p>
+        </div>
+        <div class="project-side">
+          <a class="project-link" href="projects/local-ai-tooling.pdf" target="_blank">PDF<svg class="icon"><use href="#i-arrow" /></svg></a>
+        </div>
+      </div>
+
+      <div class="project-card linked">
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag highlight">AI Engineering</span><span class="tag">Python, OpenAI SDK, LM Studio</span>
+          </div>
+          <h3 class="project-title">Clide</h3>
+          <p class="project-desc">A Claude Code-style coding agent for local models that I'm writing from scratch, to understand how agents work from the inside. It streams chat from LM Studio and runs the model's tool calls in a loop (at most 15 rounds per message) over six tools. File reads and edits are confined to the folder it starts in, and the path checks and edit logic have tests. Permission modes, which will gate the shell tool, come next, then context management and a math mode.</p>
+        </div>
+        <div class="project-side">
+          <a class="project-link" href="projects/clide.pdf" target="_blank">PDF<svg class="icon"><use href="#i-arrow" /></svg></a>
+        </div>
+      </div>
+
+      <div class="project-card linked">
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag highlight">Real-Time Audio</span><span class="tag">Rust, Tauri, React, TypeScript</span>
+          </div>
+          <h3 class="project-title">SIGNAL Guitar Rig</h3>
+          <p class="project-desc">A Windows desktop guitar rig: audio runs from the interface through a drag-and-drop chain of 20 virtual pedals and back out at ASIO latency, with Neural Amp Modeler captures, 51 presets, a tuner, looper, and a live scope window. One rule shaped every design decision: never add latency, so the audio callback is designed never to allocate, lock, or log. I've started learning C++ with the goal of rebuilding the engine in it.</p>
+        </div>
+        <div class="project-side">
+          <a class="project-link" href="projects/signal.pdf" target="_blank">PDF<svg class="icon"><use href="#i-arrow" /></svg></a>
+        </div>
+      </div>
+
+      <div class="project-card linked">
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag highlight">Scientific Computing</span><span class="tag">Rust, egui, wgpu</span>
+          </div>
+          <h3 class="project-title">Physics &amp; Math Lab</h3>
+          <p class="project-desc">A native Rust lab for physics and mathematics: quaternions, 4D polytopes, hydrogen orbitals, N-body gravity, chaos, and a 2D Schrödinger solver. Gravity, chaos, and the wave equation run live in GPU compute shaders, and webcam hand tracking works as an input in every module.</p>
+        </div>
+        <div class="project-side">
+          <a class="project-link" href="projects/physics-lab.pdf" target="_blank">PDF<svg class="icon"><use href="#i-arrow" /></svg></a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag highlight">Infrastructure</span><span class="tag">Linux, Nextcloud</span>
+          </div>
+          <h3 class="project-title">Self-Hosted Home Server</h3>
+          <p class="project-desc">An Ubuntu server I set up at home on repurposed hardware to sync and back up my own files with Nextcloud. Now retired.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <h3 class="side-heading project-group">Research &amp; coursework</h3>
+    <div class="projects-list">
+
+      <div class="project-card linked">
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag highlight">Research</span><span class="tag">Capstone · Spring 2027</span>
+          </div>
+          <h3 class="project-title">GLCM Texture Features for Cancer Imaging</h3>
+          <p class="project-desc">My senior capstone, which I'm developing now in senior seminar ahead of the spring. Gray-level co-occurrence matrices (GLCMs) turn an image's texture into features that machine learning models use to help detect cancer. Because those features depend on direction, they're usually computed in several directions and averaged. My question is mathematical: how averaging nonlinear features across directions relates to computing them from a single merged matrix, and when the difference matters. For one feature, angular second moment, I've derived the exact gap: it measures how much the directions disagree.</p>
+        </div>
+        <div class="project-side">
+          <a class="project-link" href="projects/glcm-presentation.pdf" target="_blank">Slides<svg class="icon"><use href="#i-arrow" /></svg></a>
+          <a class="project-extra" href="projects/glcm-handout.pdf" target="_blank">Handout</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag highlight">Research</span><span class="tag">MATH 496 · Fall 2026</span>
+          </div>
+          <h3 class="project-title">Graph Theory &amp; Markov Chains in Agent Design</h3>
+          <p class="project-desc">Independent study built on my co-op. I wrote a paper, made a poster, and gave a public talk on graph theory and Markov chains as ways to model LangGraph agent workflows, applied to an agent I built at Rich Products.</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag highlight">Machine Learning</span><span class="tag">R, caret</span><span class="tag">STAT 376</span>
+          </div>
+          <h3 class="project-title">Customer Churn Prediction</h3>
+          <p class="project-desc">Three-person project predicting which of 10,000 bank customers will churn. I led algorithm selection and built the random forest and the stacked ensemble. The ensemble had the best accuracy but caught only about half of churners, so we recommended the random forest with its decision threshold tuned by ROC analysis. Presented at the Fisher Showcase, 2026.</p>
+          <ul class="project-metrics">
+            <li><strong>84.3%</strong>sensitivity at tuned threshold</li>
+            <li><strong>0.868</strong>ROC-AUC</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag highlight">Econometrics</span><span class="tag">R, ggplot2</span><span class="tag">ECON 314</span>
+          </div>
+          <h3 class="project-title">Steam Power &amp; Manufacturing Productivity, 1850</h3>
+          <p class="project-desc">Three-person project using log-linear regression with state and industry fixed effects on 124,860 firms from the 1850 Census of Manufactures. I designed the research question, built the regression models, and made the choropleth and industry charts. Steam-powered firms produced substantially more, with the largest effects in textiles, construction, and iron and steel. West Coast states stand out on the map, likely because of the Gold Rush.</p>
+          <ul class="project-metrics">
+            <li><strong>0.452</strong>steam coefficient (log output)</li>
+            <li><strong>0.516</strong>R²</li>
+            <li><strong>124,860</strong>firms</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="project-card linked">
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag highlight">Mathematics</span><span class="tag">LaTeX</span><span class="tag">MATH 421</span>
+          </div>
+          <h3 class="project-title">Real Analysis Portfolio</h3>
+          <p class="project-desc">A short paper collecting my favorite proofs from real analysis, building from irrational roots and the density of the rationals through Leibniz's quotient rule and convergence of a recursive sequence to the golden ratio, up to the divergence of the harmonic series and Euler's argument for the Basel problem (the sum of 1/n² is π²/6). One proof is a rewrite of a midterm answer where I had skipped a step, and I wrote about how the course changed the way I tutor calculus.</p>
+        </div>
+        <div class="project-side">
+          <a class="project-link" href="projects/real-analysis-portfolio.pdf" target="_blank">PDF<svg class="icon"><use href="#i-arrow" /></svg></a>
+        </div>
+      </div>
+
+      <div class="project-card linked">
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag highlight">Statistics</span><span class="tag">LaTeX, TikZ</span><span class="tag">MATH 301</span>
+          </div>
+          <h3 class="project-title">The Will Rogers Phenomenon</h3>
+          <p class="project-desc">Research poster on a statistical quirk: moving a group from one set to another can raise the average of both sets even though no value changed. It was first noticed in 1985, when reclassifying cancer patients raised survival rates at every stage of the disease. Working from Jones, Mocny, and Wilson (College Mathematics Journal, 2024), I present when it happens (exactly when the moved group's average lies strictly between the two sets' averages) and why, for repeated moves, it is enough to check them from highest value to lowest. I also connect it to Simpson's paradox and to why subset averages are easy to misread or inflate. The central figure and the class-section example are drawn from the data in TikZ.</p>
+        </div>
+        <div class="project-side">
+          <a class="project-link" href="projects/will-rogers-phenomenon.pdf" target="_blank">PDF<svg class="icon"><use href="#i-arrow" /></svg></a>
+        </div>
+      </div>
+
+      <div class="project-card linked">
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag highlight">Machine Learning</span><span class="tag">R, caret</span><span class="tag">STAT 376</span>
+          </div>
+          <h3 class="project-title">Ames Housing Price Prediction</h3>
+          <p class="project-desc">Individual project comparing Elastic Net and random forest regression on the Ames housing dataset (about 2,930 homes, 82 variables). The random forest won, but only narrowly, which makes its much longer training time hard to justify. The models also ranked features very differently: Elastic Net spread weight across many, while the random forest leaned heavily on overall quality.</p>
+          <ul class="project-metrics">
+            <li><strong>88.5%</strong>random forest R²</li>
+            <li><strong>86.2%</strong>Elastic Net R²</li>
+            <li><strong>~15%</strong>typical price error</li>
+          </ul>
+        </div>
+        <div class="project-side">
+          <a class="project-link" href="projects/ames-housing.pdf" target="_blank">PDF<svg class="icon"><use href="#i-arrow" /></svg></a>
+        </div>
+      </div>
+
+      <div class="project-card linked">
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag highlight">Dynamical Systems</span><span class="tag">R, Python</span><span class="tag">MATH 222</span>
+          </div>
+          <h3 class="project-title">Crude Oil Lifespan Modeling</h3>
+          <p class="project-desc">Three-person project I led, estimating how long Earth's crude oil supply will last. The model is built in stages: realistic reserves, fuel efficiency by vehicle class, logistic growth of the world vehicle fleet with EV adoption, and price elasticity. All three of us built parts of the model. I did a substantial share of the modeling and the sensitivity analysis, and I wrote this report.</p>
+          <ul class="project-metrics">
+            <li><strong>~125 years</strong>final estimate of supply remaining</li>
+            <li><strong>80–230 years</strong>range from sensitivity analysis</li>
+          </ul>
+        </div>
+        <div class="project-side">
+          <a class="project-link" href="projects/crude-oil-lifespan.pdf" target="_blank">PDF<svg class="icon"><use href="#i-arrow" /></svg></a>
+        </div>
+      </div>
+
+    </div>
+
+    <h3 class="side-heading project-group">Freelance work</h3>
+    <div class="projects-list">
+
+      <div class="project-card linked">
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag highlight">Backend &amp; Web</span><span class="tag">Cloudflare Workers, KV, R2, GitHub Actions, Astro</span>
+          </div>
+          <h3 class="project-title">The Occasion Co.</h3>
+          <p class="project-desc">Booking site and content system for a Rochester mobile bartending company. Behind the site is a small serverless backend: a booking endpoint that validates each inquiry, screens out bots, and sends the email, and a content API that checks a signed login token on every request, validates each edit, and stores drafts in KV and images in R2. Publishing commits to GitHub, and a CI/CD pipeline builds and deploys, so the owners make their own updates.</p>
+        </div>
+        <div class="project-side">
+          <a class="project-link" href="https://roctheoccasion.com" target="_blank">Visit site<svg class="icon"><use href="#i-arrow" /></svg></a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="tag highlight">Backend &amp; Web</span><span class="tag">Cloudflare Workers, KV, R2, GitHub Actions, Astro</span>
+          </div>
+          <h3 class="project-title">The Royal Bromleys</h3>
+          <p class="project-desc">Site for a Rochester acoustic band, reusing and extending the same backend. One validated JSON file drives every section, and a scheduled daily build drops past shows automatically. Launching soon.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2 class="section-title">Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt>
+      <dd>Python, SQL, R; familiar with JavaScript/TypeScript, Rust, C++</dd>
+      <dt>Data engineering</dt>
+      <dd>Databricks, Apache Spark (PySpark), Delta Lake, ETL data pipelines, data validation, medallion architecture, PostgreSQL, pandas, fuzzy matching, master data management (MDM), Playwright</dd>
+      <dt>AI &amp; ML</dt>
+      <dd>LLM agents, LangGraph, retrieval-augmented generation (RAG), vector search, generative AI, local LLMs (LM Studio), machine learning, tidymodels, caret, model validation</dd>
+      <dt>Statistics &amp; modeling</dt>
+      <dd>Hypothesis testing, confidence intervals, linear and logistic regression, fixed-effects regression, regression diagnostics, Elastic Net, random forest, SVM, k-nearest neighbors, Naive Bayes, k-means clustering, stacked ensembles, cross-validation, ROC analysis, sensitivity analysis</dd>
+      <dt>Platforms &amp; tools</dt>
+      <dd>Azure Databricks, Azure DevOps, Azure Key Vault, Cloudflare (Workers, D1, R2, Pages), CI/CD (GitHub Actions), Linux, Git, Bash/PowerShell, Excel</dd>
+      <dt>Visualization</dt>
+      <dd>ggplot2, patchwork, choropleth maps (sf), matplotlib, TikZ, regression tables (stargazer), Quarto, R Markdown, LaTeX reports, posters, and slides</dd>
+      <dt>Mathematics</dt>
+      <dd>Real analysis, abstract algebra, linear algebra, probability and mathematical statistics, numerical analysis, differential equations, dynamical systems, Markov chains, graph theory, number theory, discrete mathematics, econometrics, proof writing</dd>
+    </dl>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="section-title">Get in touch</h2>
+    <p class="contact-text">After I graduate in May 2027, I'm looking for roles in data engineering, backend, and applied AI, or in research that applies mathematics to medicine. Email is the fastest way to reach me.</p>
+    <div class="actions">
+      <a href="mailto:evanscheuermann@gmail.com" class="btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>Email me</a>
+      <a href="https://www.linkedin.com/in/evan-scheuermann" target="_blank" class="btn-secondary"><svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg>LinkedIn</a>
+    </div>
+  </section>
+  </main>
+
+  <div class="divider"></div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-name">Evan Scheuermann · Rochester, NY</span>
+    <ul class="footer-links">
+      <li><a href="https://github.com/evan-scheuermann" target="_blank">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/evan-scheuermann" target="_blank">LinkedIn</a></li>
+      <li><a href="resume/resume.pdf" target="_blank">Résumé</a></li>
+      <li><a href="mailto:evanscheuermann@gmail.com">Email</a></li>
+    </ul>
+  </footer>
+
+  <script>
+    (() => {
+      // THEME: cycles System -> Light -> Dark. System = no data-theme and no saved key.
+      const root = document.documentElement;
+      const btn = document.querySelector('.theme-toggle');
+      const metas = [...document.querySelectorAll('meta[name="theme-color"]')];
+      const original = metas.map(m => m.content);
+      const NEXT = { system: 'light', light: 'dark', dark: 'system' };
+      const NAME = { system: 'System', light: 'Light', dark: 'Dark' };
+      const BG = { light: '#f7f5f0', dark: '#1e2029' };
+
+      function setTheme(mode, save) {
+        if (mode === 'system') delete root.dataset.theme;
+        else root.dataset.theme = mode;
+        metas.forEach((m, i) => { m.content = BG[mode] || original[i]; });
+        const label = `Theme: ${NAME[mode]}. Switch to ${NAME[NEXT[mode]]}`;
+        btn.dataset.mode = mode;
+        btn.setAttribute('aria-label', label);
+        btn.title = label;
+        if (save) {
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch (e) { /* storage blocked: choice lasts for this page view */ }
+        }
+      }
+
+      setTheme(root.dataset.theme || 'system', false);
+      btn.addEventListener('click', () => setTheme(NEXT[btn.dataset.mode], true));
+
+      // NAV: mark the link for the section crossing the middle of the viewport
+      const links = new Map([...document.querySelectorAll('.nav-links a[href^="#"]')]
+        .map(a => [a.hash.slice(1), a]));
+      const observer = new IntersectionObserver(entries => {
+        // clear sections that left before marking the one that arrived
+        entries.sort((a, b) => a.isIntersecting - b.isIntersecting).forEach(e => {
+          const link = links.get(e.target.id);
+          if (!link) return;
+          if (e.isIntersecting) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      document.querySelectorAll('section[id]').forEach(s => observer.observe(s));
+    })();
+  </script>
+
+</body>
+</html>
