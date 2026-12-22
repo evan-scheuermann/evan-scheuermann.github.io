@@ -5,3 +5,7 @@ resume/*
 # Content source stays local; only generated output is published.
 content.toml
 projects/writeups/
+
+# Local notes
+CLAUDE.md
+.claude/
